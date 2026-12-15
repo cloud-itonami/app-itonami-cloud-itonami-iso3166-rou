@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-rou
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.clouditonamiiso3166rou.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-rou")
+  (:iri-base "https://itonami.cloud/ns/cloud-itonami-iso3166-rou#")
+
+  (class :cloud-itonami-iso3166-rou/MarketEntryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-rou/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-rou/entityId)
+    (:required [:cloud-itonami-iso3166-rou/entityId :cloud-itonami-iso3166-rou/companyName :cloud-itonami-iso3166-rou/iso3166Code :cloud-itonami-iso3166-rou/requiresEuEstablishment :cloud-itonami-iso3166-rou/hasEuEstablishment :cloud-itonami-iso3166-rou/euEstablishmentMissing :cloud-itonami-iso3166-rou/cuiUnverified])
+    (:invariant "A market-entry record cannot reach approved status unless all HARD checks (spec-basis, evidence-incomplete, eu-establishment-missing) pass a")
+    (:meaning "governor"))
+
+  (class :cloud-itonami-iso3166-rou/StatuteCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-rou/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-rou/statuteId)
+    (:required [:cloud-itonami-iso3166-rou/statuteId :cloud-itonami-iso3166-rou/statuteName :cloud-itonami-iso3166-rou/catalogSource :cloud-itonami-iso3166-rou/citationUrl :cloud-itonami-iso3166-rou/sourceTier :cloud-itonami-iso3166-rou/specBasis :cloud-itonami-iso3166-rou/lastFetchedAt :cloud-itonami-iso3166-rou/entityId])
+    (:invariant "Every statute catalog entry must cite a source actually fetched this session; entries not in statute.facts/catalog have no spec-basis and mu")
+    (:meaning "provenance-guard"))
+
+  (class :cloud-itonami-iso3166-rou/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-rou/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-rou/phaseId)
+    (:required [:cloud-itonami-iso3166-rou/phaseId :cloud-itonami-iso3166-rou/phaseName :cloud-itonami-iso3166-rou/interruptBefore :cloud-itonami-iso3166-rou/graphState :cloud-itonami-iso3166-rou/startedAt :cloud-itonami-iso3166-rou/completedAt :cloud-itonami-iso3166-rou/hardCheckTriggered :cloud-itonami-iso3166-rou/entityId :cloud-itonami-iso3166-rou/contractId])
+    (:invariant "When requiresEuEstablishment is true, hasEuEstablishment must be independently verified; euEstablishmentMissing is a HARD check that blocks")
+    (:meaning "compliance-check"))
+
+  (class :cloud-itonami-iso3166-rou/RegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-rou/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-rou/registryId)
+    (:required [:cloud-itonami-iso3166-rou/registryId :cloud-itonami-iso3166-rou/onrcNumber :cloud-itonami-iso3166-rou/registrationDate :cloud-itonami-iso3166-rou/registryStatus :cloud-itonami-iso3166-rou/citationProvenance :cloud-itonami-iso3166-rou/lastSyncedAt :cloud-itonami-iso3166-rou/entityId])
+    (:invariant "Phases marked interrupt-before must pause for human approval before transitioning; the StateGraph must not auto-advance past an interrupt ga")
+    (:meaning "workflow-gate"))
+
+  (class :cloud-itonami-iso3166-rou/CultureFact
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-rou/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-rou/cultureFactId)
+    (:required [:cloud-itonami-iso3166-rou/cultureFactId :cloud-itonami-iso3166-rou/factDescription :cloud-itonami-iso3166-rou/sourceNamespace :cloud-itonami-iso3166-rou/verified :cloud-itonami-iso3166-rou/lastUpdatedAt :cloud-itonami-iso3166-rou/statuteId])
+    (:invariant "Registry entries must carry citation provenance; entries without a verifiable ONRC citation are flagged as weaker-tier and disclosed accordi")
+    (:meaning "data-integrity"))
+
+  (class :cloud-itonami-iso3166-rou/GovernorContract
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-rou/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-rou/contractId)
+    (:required [:cloud-itonami-iso3166-rou/contractId :cloud-itonami-iso3166-rou/contractName :cloud-itonami-iso3166-rou/hardCheckCount :cloud-itonami-iso3166-rou/specBasisRequired :cloud-itonami-iso3166-rou/evidenceIncompleteCheck :cloud-itonami-iso3166-rou/euEstablishmentCheck :cloud-itonami-iso3166-rou/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A contract definition for the Market-Entry Compliance Governor, specifying HARD checks and approval gates."))
+
+  (relation :cloud-itonami-iso3166-rou/marketEntryHasStatuteBasis
+    (:from :cloud-itonami-iso3166-rou/MarketEntryRecord)
+    (:to :cloud-itonami-iso3166-rou/StatuteCatalogEntry)
+    (:foreign-key :cloud-itonami-iso3166-rou/entityId))
+
+  (relation :cloud-itonami-iso3166-rou/marketEntryTraversesPhase
+    (:from :cloud-itonami-iso3166-rou/MarketEntryRecord)
+    (:to :cloud-itonami-iso3166-rou/CompliancePhase)
+    (:foreign-key :cloud-itonami-iso3166-rou/entityId))
+
+  (relation :cloud-itonami-iso3166-rou/marketEntryRegisteredIn
+    (:from :cloud-itonami-iso3166-rou/MarketEntryRecord)
+    (:to :cloud-itonami-iso3166-rou/RegistryEntry)
+    (:foreign-key :cloud-itonami-iso3166-rou/entityId))
+
+  (relation :cloud-itonami-iso3166-rou/statuteInformsCultureFact
+    (:from :cloud-itonami-iso3166-rou/StatuteCatalogEntry)
+    (:to :cloud-itonami-iso3166-rou/CultureFact)
+    (:foreign-key :cloud-itonami-iso3166-rou/statuteId))
+
+  (relation :cloud-itonami-iso3166-rou/governorContractGovernsPhase
+    (:from :cloud-itonami-iso3166-rou/GovernorContract)
+    (:to :cloud-itonami-iso3166-rou/CompliancePhase)
+    (:foreign-key :cloud-itonami-iso3166-rou/contractId))
+
+  (action :cloud-itonami-iso3166-rou/evaluate-market-entry-compliance
+    (:target :cloud-itonami-iso3166-rou/MarketEntryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the compliance governor pipeline to evaluate a market-entry record against statute catalog and registry data, producing a governor status update."))
+
+  (action :cloud-itonami-iso3166-rou/fetch-statute-source
+    (:target :cloud-itonami-iso3166-rou/StatuteCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-fetch the official source document for a statute catalog entry, updating citation URL, source tier, and last-fetched timestamp."))
+
+  (action :cloud-itonami-iso3166-rou/advance-compliance-phase
+    (:target :cloud-itonami-iso3166-rou/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a compliance phase to its next state in the StateGraph, respecting interrupt-before gates and hard-check triggers."))
+
+  (action :cloud-itonami-iso3166-rou/sync-registry-entry
+    (:target :cloud-itonami-iso3166-rou/RegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronize a registry entry with the ONRC corporate registry, updating status and last-synced timestamp."))
+
+  (action :cloud-itonami-iso3166-rou/verify-culture-fact
+    (:target :cloud-itonami-iso3166-rou/CultureFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify a culture fact against an official Romanian source, updating the verified flag and last-updated timestamp."))
+
+  (action :cloud-itonami-iso3166-rou/approve-governor-contract
+    (:target :cloud-itonami-iso3166-rou/GovernorContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve or ratify a governor contract definition, confirming its HARD checks and spec-basis requirements are current."))
+
+)
