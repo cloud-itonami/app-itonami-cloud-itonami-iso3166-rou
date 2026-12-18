@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace fetchStatuteSource {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalogSource: {
-      displayName: 'CatalogSource';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    citationUrl: {
-      displayName: 'CitationUrl';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,12 +47,6 @@ export namespace fetchStatuteSource {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,34 +59,34 @@ export namespace fetchStatuteSource {
       nullable: false;
       type: 'string';
     };
-    lastFetchedAt: {
-      displayName: 'LastFetchedAt';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'integer';
     };
-    sourceTier: {
-      displayName: 'SourceTier';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    specBasis: {
-      displayName: 'SpecBasis';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    statuteId: {
-      displayName: 'StatuteId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    statuteName: {
-      displayName: 'StatuteName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +104,34 @@ export namespace fetchStatuteSource {
   };
 
   /**
-   * Re-fetch the official source document for a statute catalog entry, updating citation URL, source tier, and last-fetched timestamp.
+   * Deterministically register a ISO3166-ROU concept node from the official codebook.
    */
   export interface Params {
-    readonly catalogSource: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly citationUrl: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastFetchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sourceTier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly specBasis?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly statuteId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly statuteName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace fetchStatuteSource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-fetch the official source document for a statute catalog entry, updating citation URL, source tier, and last-fetched timestamp.
+     * Deterministically register a ISO3166-ROU concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: fetchStatuteSource.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<fetchStatuteSource.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Re-fetch the official source document for a statute catalog entry, updating citation URL, source tier, and last-fetched timestamp.
+ * Deterministically register a ISO3166-ROU concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} catalogSource
- * @param {ActionParam.PrimitiveType<"string">} citationUrl
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastFetchedAt]
- * @param {ActionParam.PrimitiveType<"string">} [sourceTier]
- * @param {ActionParam.PrimitiveType<"boolean">} [specBasis]
- * @param {ActionParam.PrimitiveType<"string">} statuteId
- * @param {ActionParam.PrimitiveType<"string">} statuteName
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface fetchStatuteSource extends ActionDefinition<fetchStatuteSource.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'fetchStatuteSource';
-    description: 'Re-fetch the official source document for a statute catalog entry, updating citation URL, source tier, and last-fetched timestamp.';
-    displayName: 'Fetch Statute Source';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-ROU concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      StatuteCatalogEntry: {
+      Iso3166RouConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: fetchStatuteSource.ParamsDefinition;
-    rid: 'ri.action.fetch-statute-source';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'fetch-statute-source';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: fetchStatuteSource.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'fetchStatuteSource';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'fetch-statute-source';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const fetchStatuteSource: fetchStatuteSource = {
-  apiName: 'fetchStatuteSource',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'fetch-statute-source',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

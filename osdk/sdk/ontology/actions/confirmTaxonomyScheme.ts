@@ -8,17 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveGovernorContract {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contractId: {
-      displayName: 'ContractId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    contractName: {
-      displayName: 'ContractName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,18 +41,6 @@ export namespace approveGovernorContract {
       nullable: false;
       type: 'boolean';
     };
-    euEstablishmentCheck: {
-      displayName: 'EuEstablishmentCheck';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    evidenceIncompleteCheck: {
-      displayName: 'EvidenceIncompleteCheck';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,23 +53,35 @@ export namespace approveGovernorContract {
       nullable: false;
       type: 'string';
     };
-    hardCheckCount: {
-      displayName: 'HardCheckCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    specBasisRequired: {
-      displayName: 'SpecBasisRequired';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace approveGovernorContract {
   };
 
   /**
-   * Approve or ratify a governor contract definition, confirming its HARD checks and spec-basis requirements are current.
+   * Confirm ISO3166-ROU scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly contractId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly contractName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly euEstablishmentCheck?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly evidenceIncompleteCheck?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hardCheckCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly specBasisRequired: ActionParam.PrimitiveType<'boolean'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace approveGovernorContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approve or ratify a governor contract definition, confirming its HARD checks and spec-basis requirements are current.
+     * Confirm ISO3166-ROU scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveGovernorContract.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveGovernorContract.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Approve or ratify a governor contract definition, confirming its HARD checks and spec-basis requirements are current.
+ * Confirm ISO3166-ROU scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contractId
- * @param {ActionParam.PrimitiveType<"string">} contractName
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [euEstablishmentCheck]
- * @param {ActionParam.PrimitiveType<"boolean">} [evidenceIncompleteCheck]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} hardCheckCount
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} specBasisRequired
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveGovernorContract extends ActionDefinition<approveGovernorContract.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveGovernorContract';
-    description: 'Approve or ratify a governor contract definition, confirming its HARD checks and spec-basis requirements are current.';
-    displayName: 'Approve Governor Contract';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISO3166-ROU scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      GovernorContract: {
+      Iso3166RouSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveGovernorContract.ParamsDefinition;
-    rid: 'ri.action.approve-governor-contract';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-governor-contract';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: approveGovernorContract.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'approveGovernorContract';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'approve-governor-contract';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveGovernorContract: approveGovernorContract = {
-  apiName: 'approveGovernorContract',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'approve-governor-contract',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

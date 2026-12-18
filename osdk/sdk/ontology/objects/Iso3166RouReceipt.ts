@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryRecord } from './MarketEntryRecord.js';
-import type { CultureFact } from './CultureFact.js';
+import type { Iso3166RouSchemeEntry } from './Iso3166RouSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteCatalogEntry {
+export namespace Iso3166RouReceipt {
   export type PropertyKeys =
-    | 'catalogSource'
-    | 'citationUrl'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastFetchedAt'
-    | 'sourceTier'
-    | 'specBasis'
-    | 'statuteId'
-    | 'statuteName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly informedCultureFacts: CultureFact.ObjectSet;
-    readonly supportedMarketEntryRecords: $SingleLinkAccessor<MarketEntryRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166RouSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogSource'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogSource: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CitationUrl'
-     */
-    readonly citationUrl: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,12 +58,6 @@ export namespace StatuteCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,33 +70,39 @@ export namespace StatuteCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LastFetchedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastFetchedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceTier'
+     *   display name: 'ReceiptId'
      */
-    readonly sourceTier: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SpecBasis'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specBasis: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteId'
+     *   display name: 'RootCid'
      */
-    readonly statuteId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statuteName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace StatuteCatalogEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteCatalogEntry, StatuteCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166RouReceipt, Iso3166RouReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteCatalogEntry.Props = keyof StatuteCatalogEntry.Props,
-  > = $Osdk.Instance<StatuteCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166RouReceipt.Props = keyof Iso3166RouReceipt.Props,
+  > = $Osdk.Instance<Iso3166RouReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteCatalogEntry.Props = keyof StatuteCatalogEntry.Props,
+    K extends keyof Iso3166RouReceipt.Props = keyof Iso3166RouReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166RouReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteCatalogEntry';
-  primaryKeyApiName: 'statuteId';
+  apiName: 'Iso3166RouReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteCatalogEntry.ObjectSet;
-    props: StatuteCatalogEntry.Props;
-    linksType: StatuteCatalogEntry.Links;
-    strictProps: StatuteCatalogEntry.StrictProps;
-    requiredProps: 'statuteId';
-    apiName: 'StatuteCatalogEntry';
-    description: 'A single Romanian statute or law tracked in the general-law compliance catalog with provenance-disclosed citations.';
-    displayName: 'Statute Catalog Entry';
+    objectSet: Iso3166RouReceipt.ObjectSet;
+    props: Iso3166RouReceipt.Props;
+    linksType: Iso3166RouReceipt.Links;
+    strictProps: Iso3166RouReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166RouReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-ROU.';
+    displayName: 'ISO3166-ROU Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +160,24 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      informedCultureFacts: $ObjectMetadata.Link<CultureFact, true>;
-      supportedMarketEntryRecords: $ObjectMetadata.Link<MarketEntryRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166RouSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statuteId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogSource'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogSource: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CitationUrl'
-       */
-      citationUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,12 +193,6 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -220,33 +205,39 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastFetchedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastFetchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceTier'
+       *   display name: 'ReceiptId'
        */
-      sourceTier: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecBasis'
+       *   display name: 'RepositoryAnchorId'
        */
-      specBasis: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteId'
+       *   display name: 'RootCid'
        */
-      statuteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteName'
+       *   display name: 'SchemeEntryId'
        */
-      statuteName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteCatalogEntry';
+    rid: 'ri.Iso3166RouReceipt';
     status: 'ACTIVE';
-    titleProperty: 'statuteId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteCatalogEntry = {
+export const Iso3166RouReceipt = {
   type: 'object',
-  apiName: 'StatuteCatalogEntry',
+  apiName: 'Iso3166RouReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statuteId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteCatalogEntry',
+    rid: 'ri.Iso3166RouReceipt',
   },
-} satisfies StatuteCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as StatuteCatalogEntry;
+} satisfies Iso3166RouReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166RouReceipt;
